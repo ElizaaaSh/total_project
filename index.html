@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Электронная библиотека</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#collection" class="brand"><span class="brand-mark" aria-hidden="true">≡</span> Электронная библиотека</a>
+      <nav aria-label="Разделы">
+        <a href="#collection">Мои книги</a>
+        <a href="#search">Поиск книг</a>
+        <a href="#statistics">Статистика</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="storage-message" class="message" role="status" hidden></p>
+    <section id="collection" aria-labelledby="collection-title">
+      <header class="page-heading">
+        <div><h1 id="collection-title">Мои книги</h1><p>Личная коллекция, статусы чтения и заметки.</p></div>
+        <button id="add-book" class="primary" type="button">+ Добавить книгу</button>
+      </header>
+      <div class="toolbar">
+        <label>Поиск в коллекции<input id="local-query" type="search" placeholder="Название или автор"></label>
+        <label>Статус<select id="status-filter">
+          <option value="all">Все статусы</option><option value="planned">Хочу прочитать</option>
+          <option value="reading">Читаю</option><option value="completed">Прочитано</option>
+        </select></label>
+        <label>Сортировка<select id="sort">
+          <option value="recent">Сначала новые</option><option value="title">По названию</option>
+          <option value="rating">Сначала с высокой оценкой</option>
+        </select></label>
+      </div>
+      <p id="collection-summary" class="summary" role="status"></p>
+      <div id="book-list" class="book-list"></div>
+    </section>
+
+    <section id="search" aria-labelledby="search-title" hidden>
+      <header class="page-heading">
+        <div><h1 id="search-title">Поиск книг</h1><p>Найдите книгу в каталоге Open Library и добавьте её в свою коллекцию.</p></div>
+      </header>
+      <form id="search-form" class="toolbar search-toolbar" novalidate>
+        <label>Название или автор<input name="query" type="search" maxlength="150" placeholder="Например, The Hobbit"></label>
+        <button class="primary" type="submit">Найти книги</button>
+      </form>
+      <label id="result-filter-label" class="result-filter" hidden>Фильтр по найденным книгам
+        <input id="result-filter" type="search" placeholder="Название или автор">
+      </label>
+      <p id="search-message" class="message" role="status" hidden></p>
+      <div id="search-results" class="book-list"></div>
+    </section>
+
+    <section id="statistics" aria-labelledby="statistics-title" hidden>
+      <header class="page-heading"><div><h1 id="statistics-title">Статистика чтения</h1><p>Сводка по книгам в личной коллекции.</p></div></header>
+      <div id="statistics-content"></div>
+    </section>
+  </main>
+
+  <dialog id="book-dialog" aria-labelledby="book-dialog-title">
+    <form id="book-form" novalidate>
+      <header class="dialog-heading">
+        <h2 id="book-dialog-title">Новая книга</h2>
+        <button type="button" class="icon-button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="form-grid">
+        <label>Название *<input name="title" required maxlength="150" autofocus></label>
+        <label>Автор *<input name="author" required maxlength="150"></label>
+        <label>Год издания<input name="year" type="number" min="1" step="1"></label>
+        <label>Жанр<input name="genre" maxlength="60"></label>
+        <label>Страниц<input name="pages" type="number" min="1" step="1"></label>
+        <label>Оценка от 1 до 5<input name="rating" type="number" min="1" max="5" step="1"></label>
+        <label class="full">Статус<select name="status">
+          <option value="planned">Хочу прочитать</option><option value="reading">Читаю</option>
+          <option value="completed">Прочитано</option>
+        </select></label>
+        <label class="full">Заметка<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+      </div>
+      <p id="form-message" class="message" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="primary">Сохранить</button><button type="button" data-close>Отмена</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="details-dialog" aria-labelledby="details-title">
+    <header class="dialog-heading">
+      <h2 id="details-title">О книге</h2>
+      <button type="button" class="icon-button" data-close aria-label="Закрыть">×</button>
+    </header>
+    <div id="details-content" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
